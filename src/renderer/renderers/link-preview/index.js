@@ -109,7 +109,7 @@ export function createLinkPreviewRenderer(classPrefix, _locale) {
                 imgWrap.className = `${p}__image`
                 const img = context.ownerDocument.createElement('img')
                 setSafeUrlAttribute(img, 'src', image, 'media')
-                img.alt = title || ''
+                img.alt = ''
                 img.loading = 'lazy'
                 imgWrap.appendChild(img)
                 card.appendChild(imgWrap)

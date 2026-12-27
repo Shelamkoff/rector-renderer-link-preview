@@ -3,7 +3,7 @@ import test from 'node:test'
 import { JSDOM } from 'jsdom'
 import { createLinkPreviewRenderer } from '@shelamkoff/rector-renderer-link-preview'
 
-test('a horizontal card distinguishes the decorative favicon from the named preview', t => {
+test('a horizontal card keeps the title in text and both images decorative', t => {
   const { window } = new JSDOM('<main></main>', { url: 'https://reader.test/', pretendToBeVisual: true })
   const { document } = window
   const renderer = createLinkPreviewRenderer('reader', {})
@@ -21,8 +21,9 @@ test('a horizontal card distinguishes the decorative favicon from the named prev
   document.querySelector('main').append(output)
   const images = [...output.querySelectorAll('img')]
   assert.equal(images.length, 2)
-  assert.equal(images.find(img => img.alt === '').getAttribute('src'), '/site.png')
-  assert.equal(images.find(img => img.alt === 'Winter').getAttribute('src'), '/photo.png')
+  assert.deepEqual(images.map(img => img.getAttribute('src')).sort(), ['/photo.png', '/site.png'])
+  assert.deepEqual(images.map(img => img.alt), ['', ''])
+  assert.equal(output.textContent.match(/Winter/g)?.length, 1)
   assert.equal(output.href, data.url)
   assert.ok(output.textContent.includes('December'))
 })
