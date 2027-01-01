@@ -1,5 +1,6 @@
-import { setTrustedHtml } from '@shelamkoff/rector-model/shared/sanitize/sanitizeHtml.js'
 // @ts-check
+import { LINK_PREVIEW_TEMPLATES } from '@shelamkoff/rector-model/shared/blockOptions.js'
+import { setTrustedHtml } from '@shelamkoff/rector-model/shared/sanitize/sanitizeHtml.js'
 import { linkPreviewDataSchema } from '@shelamkoff/rector-model/shared/blockSchemas/linkPreview.js'
 import { sanitizeUrl, setSafeUrlAttribute } from '@shelamkoff/rector-model/shared/sanitize/sanitizeUrl.js'
 import { registerBundledRendererStyle } from '@shelamkoff/rector-model/renderer/bundledStyles.js'
@@ -8,8 +9,6 @@ const styles = registerBundledRendererStyle(new URL('./styles.css?no-inline', im
 
 // Tabler icon: external-link
 const ICON_EXTERNAL = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h-6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M11 13l9-9"/><path d="M15 4h5v5"/></svg>`
-
-const TEMPLATES = ['horizontal', 'compact', 'large-top', 'minimal', 'twitter', 'notion', 'split']
 
 /**
  * Link preview (bookmark) block renderer with 7 templates support.
@@ -35,7 +34,7 @@ export function createLinkPreviewRenderer(classPrefix, _locale) {
         render(block, _parseInline, context = { ownerDocument: globalThis.document }) {
             const { url, title, description, image, favicon, domain } = block.data
             const requestedTpl = block.data.template
-            const tpl = (requestedTpl && TEMPLATES.includes(requestedTpl)) ? requestedTpl : 'notion'
+            const tpl = LINK_PREVIEW_TEMPLATES.find(option => option === requestedTpl) ?? 'notion'
 
             const card = context.ownerDocument.createElement('a')
             card.className = `${p} ${p}--${tpl}`

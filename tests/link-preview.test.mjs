@@ -18,6 +18,14 @@ test('a card without metadata displays its URL and domain', () => {
   assert.equal(card.querySelector('span').textContent, 'docs.example.org')
 })
 
+test('all supported preview templates are available and unknown names use notion', () => {
+  for (const template of ['horizontal', 'compact', 'large-top', 'minimal', 'twitter', 'notion', 'split', 'constructor']) {
+    const card = renderer.render({ data: { url, template } }, undefined, { ownerDocument })
+    const expected = template === 'constructor' ? 'notion' : template
+    assert.ok(card.classList.contains('article-link-preview--' + expected))
+  }
+})
+
 test('a minimal card omits the cover while a split card shows it with the title', () => {
   const data = { url, title: 'Field notes', image: 'https://example.org/cover.jpg' }
   const render = template => renderer.render({ data: { ...data, template } }, undefined, { ownerDocument })
